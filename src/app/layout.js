@@ -1,4 +1,5 @@
 import { Geist, Geist_Mono } from "next/font/google";
+import { TRPCProvider } from './trpc-provider';
 import "./globals.css";
 
 const geistSans = Geist({
@@ -19,7 +20,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <TRPCProvider>
+          {children}
+        </TRPCProvider>
+      </body>
     </html>
   );
 }
